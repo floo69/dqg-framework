@@ -26,3 +26,20 @@ data-quality-governance-framework/
 └── docs/
     ├── BUSINESS_GLOSSARY.md        # Business KPI -> technical column mapping
     └── LINEAGE.md                  # Mermaid source-to-target lineage & policies
+
+## How to Run
+
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install pandas pyyaml tabulate
+
+# 1. Run Data Quality Validation Gate
+python src/quality_engine.py
+
+# 2. Generate Data Dictionary & Propagate Classifications
+python src/metadata_catalog.py
+```
+
+## Companion Project
+
+Designed as the governance and quality layer for my [End-to-End E-Commerce Data Warehouse & BI Pipeline](https://github.com/floo69/ecommerce-data-warehouse).
