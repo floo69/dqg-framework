@@ -1,0 +1,352 @@
+{
+  "generated_at": "2026-12-03 19:03:17 UTC",
+  "entities": [
+    {
+      "table_name": "raw_orders",
+      "source_file": "olist_orders_dataset.csv",
+      "owner": "Order Management Team",
+      "steward": "Floyd Carlo",
+      "retention_days": 1825,
+      "primary_key": [
+        "order_id"
+      ],
+      "row_count": 99441,
+      "column_count": 8,
+      "file_size_mb": 16.84,
+      "downstream_targets": [
+        "fact_sales"
+      ],
+      "columns": [
+        {
+          "column_name": "order_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 99441,
+          "classification": "Internal",
+          "sample_value": "e481f51cbdc54678b7cc49136f2d6a"
+        },
+        {
+          "column_name": "customer_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 99441,
+          "classification": "PII",
+          "sample_value": "[MASKED - PII]"
+        },
+        {
+          "column_name": "order_status",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 8,
+          "classification": "Internal",
+          "sample_value": "delivered"
+        },
+        {
+          "column_name": "order_purchase_timestamp",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 98875,
+          "classification": "Internal",
+          "sample_value": "2017-10-02 10:56:33"
+        },
+        {
+          "column_name": "order_approved_at",
+          "dtype": "str",
+          "null_pct": 0.16,
+          "distinct_count": 90733,
+          "classification": "Internal",
+          "sample_value": "2017-10-02 11:07:15"
+        },
+        {
+          "column_name": "order_delivered_carrier_date",
+          "dtype": "str",
+          "null_pct": 1.79,
+          "distinct_count": 81018,
+          "classification": "Internal",
+          "sample_value": "2017-10-04 19:55:00"
+        },
+        {
+          "column_name": "order_delivered_customer_date",
+          "dtype": "str",
+          "null_pct": 2.98,
+          "distinct_count": 95664,
+          "classification": "Internal",
+          "sample_value": "2017-10-10 21:25:13"
+        },
+        {
+          "column_name": "order_estimated_delivery_date",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 459,
+          "classification": "Internal",
+          "sample_value": "2017-10-18 00:00:00"
+        }
+      ]
+    },
+    {
+      "table_name": "raw_order_items",
+      "source_file": "olist_order_items_dataset.csv",
+      "owner": "Commerce Operations",
+      "steward": "Floyd Carlo",
+      "retention_days": 1825,
+      "primary_key": [
+        "order_id",
+        "order_item_id"
+      ],
+      "row_count": 112650,
+      "column_count": 7,
+      "file_size_mb": 14.72,
+      "downstream_targets": [
+        "fact_sales"
+      ],
+      "columns": [
+        {
+          "column_name": "order_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 98666,
+          "classification": "Internal",
+          "sample_value": "00010242fe8c5a6d1ba2dd792cb162"
+        },
+        {
+          "column_name": "order_item_id",
+          "dtype": "int64",
+          "null_pct": 0.0,
+          "distinct_count": 21,
+          "classification": "Internal",
+          "sample_value": "1"
+        },
+        {
+          "column_name": "product_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 32951,
+          "classification": "Internal",
+          "sample_value": "4244733e06e7ecb4970a6e2683c13e"
+        },
+        {
+          "column_name": "seller_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 3095,
+          "classification": "Internal",
+          "sample_value": "48436dade18ac8b2bce089ec2a0412"
+        },
+        {
+          "column_name": "shipping_limit_date",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 93318,
+          "classification": "Internal",
+          "sample_value": "2017-09-19 09:45:35"
+        },
+        {
+          "column_name": "price",
+          "dtype": "float64",
+          "null_pct": 0.0,
+          "distinct_count": 5968,
+          "classification": "Confidential",
+          "sample_value": "58.9"
+        },
+        {
+          "column_name": "freight_value",
+          "dtype": "float64",
+          "null_pct": 0.0,
+          "distinct_count": 6999,
+          "classification": "Confidential",
+          "sample_value": "13.29"
+        }
+      ]
+    },
+    {
+      "table_name": "raw_customers",
+      "source_file": "olist_customers_dataset.csv",
+      "owner": "Customer Experience Team",
+      "steward": "Floyd Carlo",
+      "retention_days": 1095,
+      "primary_key": [
+        "customer_id"
+      ],
+      "row_count": 99441,
+      "column_count": 5,
+      "file_size_mb": 8.62,
+      "downstream_targets": [
+        "dim_customers",
+        "fact_sales"
+      ],
+      "columns": [
+        {
+          "column_name": "customer_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 99441,
+          "classification": "PII",
+          "sample_value": "[MASKED - PII]"
+        },
+        {
+          "column_name": "customer_unique_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 96096,
+          "classification": "PII",
+          "sample_value": "[MASKED - PII]"
+        },
+        {
+          "column_name": "customer_zip_code_prefix",
+          "dtype": "int64",
+          "null_pct": 0.0,
+          "distinct_count": 14994,
+          "classification": "PII",
+          "sample_value": "[MASKED - PII]"
+        },
+        {
+          "column_name": "customer_city",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 4119,
+          "classification": "Internal",
+          "sample_value": "franca"
+        },
+        {
+          "column_name": "customer_state",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 27,
+          "classification": "Public",
+          "sample_value": "SP"
+        }
+      ]
+    },
+    {
+      "table_name": "raw_payments",
+      "source_file": "olist_order_payments_dataset.csv",
+      "owner": "Finance & Billing",
+      "steward": "Floyd Carlo",
+      "retention_days": 2555,
+      "primary_key": [
+        "order_id",
+        "payment_sequential"
+      ],
+      "row_count": 103886,
+      "column_count": 5,
+      "file_size_mb": 5.51,
+      "downstream_targets": [
+        "fact_sales"
+      ],
+      "columns": [
+        {
+          "column_name": "order_id",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 99440,
+          "classification": "Internal",
+          "sample_value": "b81ef226f3fe1789b1e8b2acac839d"
+        },
+        {
+          "column_name": "payment_sequential",
+          "dtype": "int64",
+          "null_pct": 0.0,
+          "distinct_count": 29,
+          "classification": "Internal",
+          "sample_value": "1"
+        },
+        {
+          "column_name": "payment_type",
+          "dtype": "str",
+          "null_pct": 0.0,
+          "distinct_count": 5,
+          "classification": "Internal",
+          "sample_value": "credit_card"
+        },
+        {
+          "column_name": "payment_installments",
+          "dtype": "int64",
+          "null_pct": 0.0,
+          "distinct_count": 24,
+          "classification": "Internal",
+          "sample_value": "8"
+        },
+        {
+          "column_name": "payment_value",
+          "dtype": "float64",
+          "null_pct": 0.0,
+          "distinct_count": 29077,
+          "classification": "Confidential",
+          "sample_value": "99.33"
+        }
+      ]
+    }
+  ],
+  "propagated_classifications": [
+    {
+      "downstream_table": "dim_customers",
+      "source_table": "raw_customers",
+      "column_name": "customer_id",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "dim_customers",
+      "source_table": "raw_customers",
+      "column_name": "customer_unique_id",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "dim_customers",
+      "source_table": "raw_customers",
+      "column_name": "customer_zip_code_prefix",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_orders",
+      "column_name": "customer_id",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_order_items",
+      "column_name": "price",
+      "inherited_tag": "Confidential",
+      "enforced_policy": "Aggregate Only for Non-Finance Roles; Encrypt at Rest"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_order_items",
+      "column_name": "freight_value",
+      "inherited_tag": "Confidential",
+      "enforced_policy": "Aggregate Only for Non-Finance Roles; Encrypt at Rest"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_customers",
+      "column_name": "customer_id",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_customers",
+      "column_name": "customer_unique_id",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_customers",
+      "column_name": "customer_zip_code_prefix",
+      "inherited_tag": "PII",
+      "enforced_policy": "Hash / Tokenize in Analytics Layer; Restrict to Role-Based Access"
+    },
+    {
+      "downstream_table": "fact_sales",
+      "source_table": "raw_payments",
+      "column_name": "payment_value",
+      "inherited_tag": "Confidential",
+      "enforced_policy": "Aggregate Only for Non-Finance Roles; Encrypt at Rest"
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "generated_at": "2026-12-03 19:02:24 UTC",
+  "summary": {
+    "total_checks": 27,
+    "passed": 26,
+    "failed": 1,
+    "quality_score_pct": 96.3
+  },
+  "checks": [
+    {
+      "table": "raw_orders",
+      "check_type": "Schema Drift",
+      "target": "all_columns",
+      "status": "PASS",
+      "details": "Schema matches"
+    },
+    {
+      "table": "raw_orders",
+      "check_type": "PK Uniqueness",
+      "target": "order_id",
+      "status": "PASS",
+      "details": "0 duplicates across 99,441 rows"
+    },
+    {
+      "table": "raw_orders",
+      "check_type": "Null Threshold",
+      "target": "order_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_orders",
+      "check_type": "Null Threshold",
+      "target": "customer_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_orders",
+      "check_type": "Null Threshold",
+      "target": "order_status",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_orders",
+      "check_type": "Null Threshold",
+      "target": "order_delivered_customer_date",
+      "status": "FAIL",
+      "details": "2.98% nulls (SLA <= 2.0%)"
+    },
+    {
+      "table": "raw_orders",
+      "check_type": "Allowed Values",
+      "target": "order_status",
+      "status": "PASS",
+      "details": "All values valid"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Schema Drift",
+      "target": "all_columns",
+      "status": "PASS",
+      "details": "Schema matches"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "PK Uniqueness",
+      "target": "order_id+order_item_id",
+      "status": "PASS",
+      "details": "0 duplicates across 112,650 rows"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Null Threshold",
+      "target": "order_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Null Threshold",
+      "target": "product_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Null Threshold",
+      "target": "price",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Null Threshold",
+      "target": "freight_value",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Numeric Range",
+      "target": "price",
+      "status": "PASS",
+      "details": "0 rows outside [0.01, 100000.0]"
+    },
+    {
+      "table": "raw_order_items",
+      "check_type": "Numeric Range",
+      "target": "freight_value",
+      "status": "PASS",
+      "details": "0 rows outside [0.0, 5000.0]"
+    },
+    {
+      "table": "raw_customers",
+      "check_type": "Schema Drift",
+      "target": "all_columns",
+      "status": "PASS",
+      "details": "Schema matches"
+    },
+    {
+      "table": "raw_customers",
+      "check_type": "PK Uniqueness",
+      "target": "customer_id",
+      "status": "PASS",
+      "details": "0 duplicates across 99,441 rows"
+    },
+    {
+      "table": "raw_customers",
+      "check_type": "Null Threshold",
+      "target": "customer_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_customers",
+      "check_type": "Null Threshold",
+      "target": "customer_unique_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_customers",
+      "check_type": "Null Threshold",
+      "target": "customer_state",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "Schema Drift",
+      "target": "all_columns",
+      "status": "PASS",
+      "details": "Schema matches"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "PK Uniqueness",
+      "target": "order_id+payment_sequential",
+      "status": "PASS",
+      "details": "0 duplicates across 103,886 rows"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "Null Threshold",
+      "target": "order_id",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "Null Threshold",
+      "target": "payment_type",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "Null Threshold",
+      "target": "payment_value",
+      "status": "PASS",
+      "details": "0.0% nulls (SLA <= 0.0%)"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "Numeric Range",
+      "target": "payment_value",
+      "status": "PASS",
+      "details": "0 rows outside [0.0, 100000.0]"
+    },
+    {
+      "table": "raw_payments",
+      "check_type": "Numeric Range",
+      "target": "payment_installments",
+      "status": "PASS",
+      "details": "0 rows outside [0, 24]"
+    }
+  ]
+}
